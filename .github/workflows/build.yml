@@ -1,0 +1,26 @@
+name: Build ReVIctory Windows
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Install Rust
+        run: rustup show
+
+      - name: Build EXE
+        run: cargo build --locked --release -p victory
+
+      - name: Upload EXE
+        uses: actions/upload-artifact@v4
+        with:
+          name: ReVIctory-Windows
+          path: target/release/victory.exe
