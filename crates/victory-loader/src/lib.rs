@@ -27,12 +27,16 @@ pub mod constant_ring;
 mod crash;
 #[cfg(windows)]
 pub mod descriptor_sites;
+pub mod detail;
 pub mod frame_rate;
 pub mod glass_ssr;
 #[cfg(windows)]
 mod minidump;
 pub mod prepare;
+pub mod postfx;
 pub(crate) mod publish;
+#[cfg(windows)]
+pub mod recomp;
 pub mod resolution;
 pub mod resolve;
 pub mod rt_preset;
